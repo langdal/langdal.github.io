@@ -26,6 +26,7 @@ url: "https://langdal.dk" # the base hostname & protocol for your site, e.g. htt
 show_downloads: false
 twitter_username: langdal
 github_username: langdal
+repository: langdal/langdal.github.io
 minimal_mistakes_skin: default
 
 # Build settings

@@ -6,9 +6,9 @@
         {
             "label": "Serve",
             "type": "shell",
-            "command": "bundle exec jekyll serve --livereload",
+            "command": "mise run serve",
             "options": {
-                "cwd": "${workspaceFolder}/docs"
+                "cwd": "${workspaceFolder}"
             },
             "group": {
                 "kind": "test",
@@ -19,9 +19,9 @@
         {
             "label": "Build",
             "type": "shell",
-            "command": "bundle exec jekyll build",
+            "command": "mise run build",
             "options": {
-                "cwd": "${workspaceFolder}/docs"
+                "cwd": "${workspaceFolder}"
             },
             "group": {
                 "kind": "build",

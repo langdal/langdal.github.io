@@ -1,10 +1,17 @@
 # Static site for langdal
 
-This repo contains the main github pages for langdal
+Source for https://langdal.dk, served by GitHub Pages from the `docs/` folder on `main`.
 
-## Running in dev container
+## Building locally
 
-In the `docs` folder run 
-```Shell
-bundle exec jekyll serve --livereload
+Requires [mise](https://mise.jdx.dev) and a C compiler (for native gem extensions).
+mise installs Ruby, make and the gems.
+
+```shell
+mise trust        # first time only
+mise run build    # build into _site/
+mise run serve    # live-reloading preview on http://localhost:4000
 ```
+
+Ruby and `github-pages` are pinned to match what GitHub Pages runs
+(https://pages.github.com/versions/).

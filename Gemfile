@@ -1,5 +1,4 @@
 source "https://rubygems.org"
 
-gem "jekyll-theme-hacker"
-gem "github-pages", group: :jekyll_plugins
-gem "jekyll-include-cache", group: :jekyll_plugins
+# Pinned to the version GitHub Pages runs: https://pages.github.com/versions/
+gem "github-pages", "= 232", group: :jekyll_plugins

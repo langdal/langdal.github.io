@@ -1,0 +1,35 @@
+# Toolchain and tasks for langdal.dk.
+# Fresh clone:  mise run build   (or `mise run serve` for live preview)
+
+[tools]
+# Match the Ruby that GitHub Pages builds with: https://pages.github.com/versions/
+ruby = "3.3"
+# Native gem extensions (json, racc, bigdecimal...) need make; a C compiler must be on the system.
+make = "4.4"
+
+[settings]
+# Use precompiled Ruby binaries instead of compiling from source.
+ruby.compile = false
+
+[env]
+# Keep gems inside the project, not in the global Ruby install.
+BUNDLE_PATH = "{{config_root}}/vendor/bundle"
+BUNDLE_GEMFILE = "{{config_root}}/Gemfile"
+
+[tasks.install]
+description = "Install gems"
+run = "bundle check >/dev/null 2>&1 || bundle install"
+
+[tasks.build]
+description = "Build the site into _site/"
+depends = ["install"]
+run = "bundle exec jekyll build --source docs --destination _site"
+
+[tasks.serve]
+description = "Serve the site with live reload on http://localhost:4000"
+depends = ["install"]
+run = "bundle exec jekyll serve --source docs --destination _site --livereload"
+
+[tasks.clean]
+description = "Remove build output and caches"
+run = "rm -rf _site docs/.jekyll-cache .jekyll-cache"
