@@ -1,6 +1,3 @@
-_site/
-.jekyll-cache/
-.sass-cache/
-.jekyll-metadata
-vendor/
-.bundle/
+public/
+resources/_gen/
+.hugo_build.lock

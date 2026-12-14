@@ -1,17 +1,22 @@
 # Static site for langdal
 
-Source for https://langdal.dk, served by GitHub Pages from the `docs/` folder on `main`.
+Source for https://langdal.dk, built with [Hugo](https://gohugo.io) and deployed
+to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
 ## Building locally
 
-Requires [mise](https://mise.jdx.dev) and a C compiler (for native gem extensions).
-mise installs Ruby, make and the gems.
+Requires [mise](https://mise.jdx.dev); it installs Hugo.
 
 ```shell
 mise trust        # first time only
-mise run build    # build into _site/
-mise run serve    # live-reloading preview on http://localhost:4000
+mise run build    # build into public/
+mise run serve    # live-reloading preview on http://localhost:1313
 ```
 
-Ruby and `github-pages` are pinned to match what GitHub Pages runs
-(https://pages.github.com/versions/).
+## Layout
+
+- `content/` – pages (Markdown)
+- `data/keys.yaml` – the keys listed on `/keys/`
+- `layouts/` – HTML templates
+- `assets/css/` – stylesheet (minified and fingerprinted at build)
+- `static/` – copied as-is: GPG keys, `.well-known/` (WKD), `CNAME`
