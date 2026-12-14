@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ .Content }}
+{{ range hugo.Data.keys }}
+<section class="key">
+  <h3>{{ .name }}</h3>
+  <ul>
+    {{ with .gpg }}{{ if .enabled }}
+    <li>Public GPG key <a href="{{ .link }}">{{ .idlong }}</a> <code>{{ .fingerprint }}</code></li>
+    {{ end }}{{ end }}
+    {{ with .ssh }}{{ if .enabled }}
+    <li>Public SSH key
+      <pre><code>{{ .pubkey }}</code></pre>
+    </li>
+    {{ end }}{{ end }}
+  </ul>
+</section>
+{{ end }}
+<p><a href="/">back</a></p>
+{{ end }}

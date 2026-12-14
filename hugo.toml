@@ -1,0 +1,10 @@
+baseURL = "https://langdal.dk/"
+locale = "en"
+title = "Langdal"
+disableKinds = ["taxonomy", "term", "section", "rss"]
+
+[params]
+description = "This is the landing page for langdal.dk."
+
+[markup.goldmark.renderer]
+unsafe = false
