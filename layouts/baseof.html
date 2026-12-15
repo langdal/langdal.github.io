@@ -3,22 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ site.Params.description }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   {{ with resources.Get "css/style.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
 </head>
 <body>
-  <header>
-    <div class="container">
-      <a class="site-title" href="/">{{ site.Title }}</a>
-      <p class="tagline">{{ site.Params.description }}</p>
-    </div>
-  </header>
-  <main class="container">
-    {{ block "main" . }}{{ end }}
-  </main>
+  <div class="container">
+    <nav class="site-nav">
+      <a class="wordmark" href="/">{{ site.Title }}</a>
+      <ul>
+        {{ $page := . }}
+        {{ range site.Menus.main }}
+        <li>{{ if $page.IsMenuCurrent "main" . }}<span aria-current="page">{{ .Name }}</span>{{ else }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</li>
+        {{ end }}
+      </ul>
+    </nav>
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  {{ block "scripts" . }}{{ end }}
 </body>
 </html>

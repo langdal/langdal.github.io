@@ -1,1 +1,13 @@
-{{ define "main" }}{{ .Content }}{{ end }}
+{{ define "main" }}
+{{ .Content }}
+<ul class="panel link-list">
+  {{ range site.Params.links }}
+  <li>
+    <a href="{{ .url }}"{{ if .external }} rel="me"{{ end }}>
+      <span class="link-text"><strong>{{ .title }}</strong><span>{{ .desc }}</span></span>
+      <span class="link-arrow" aria-hidden="true">{{ if .external }}↗{{ else }}→{{ end }}</span>
+    </a>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

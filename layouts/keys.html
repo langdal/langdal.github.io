@@ -1,19 +1,46 @@
 {{ define "main" }}
-{{ .Content }}
-{{ range hugo.Data.keys }}
-<section class="key">
-  <h3>{{ .name }}</h3>
-  <ul>
-    {{ with .gpg }}{{ if .enabled }}
-    <li>Public GPG key <a href="{{ .link }}">{{ .idlong }}</a> <code>{{ .fingerprint }}</code></li>
-    {{ end }}{{ end }}
-    {{ with .ssh }}{{ if .enabled }}
-    <li>Public SSH key
-      <pre><code>{{ .pubkey }}</code></pre>
-    </li>
-    {{ end }}{{ end }}
-  </ul>
-</section>
+<div class="page-head">
+  {{ .Content }}
+  {{ with .Params.hint }}<p class="hint">{{ . }}</p>{{ end }}
+</div>
+
+<div class="panel">
+  {{ range $k := hugo.Data.keys }}
+  <article class="key">
+    <div class="key-row">
+      <div class="key-name">
+        <div class="key-title">
+          <h2>{{ $k.name }}</h2>
+          {{ with $k.tag }}<span class="pill pill-{{ $k.tone | default "grey" }}">{{ . }}</span>{{ end }}
+        </div>
+        {{ if $k.gpg.enabled }}<span class="key-id">{{ $k.gpg.idlong }}</span>{{ end }}
+      </div>
+      {{ if $k.gpg.enabled }}
+      {{ $fpr := replace $k.gpg.fingerprint " " "" }}
+      <div class="fpr" role="group" aria-label="Fingerprint {{ $k.gpg.fingerprint }}">
+        {{ range seq 0 9 }}<span>{{ substr $fpr (mul . 4) 4 }}</span>{{ end }}
+      </div>
+      <div class="actions">
+        <a class="btn btn-accent" href="{{ $k.gpg.link }}" download>Download .asc</a>
+        <button class="btn-text" type="button" data-copy="{{ $fpr }}" hidden>Copy fingerprint</button>
+      </div>
+      {{ end }}
+    </div>
+    {{ if $k.ssh.enabled }}
+    <div class="ssh">
+      <span class="label">SSH</span>
+      <code>{{ $k.ssh.pubkey }}</code>
+      <button class="btn" type="button" data-copy="{{ $k.ssh.pubkey }}" hidden>Copy SSH</button>
+    </div>
+    {{ end }}
+    {{ with $k.note }}<p class="note">{{ . }}</p>{{ end }}
+  </article>
+  {{ end }}
+</div>
 {{ end }}
-<p><a href="/">back</a></p>
+
+{{ define "scripts" }}
+{{ with resources.Get "js/copy.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{ end }}
 {{ end }}

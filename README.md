@@ -16,7 +16,8 @@ mise run serve    # live-reloading preview on http://localhost:1313
 ## Layout
 
 - `content/` – pages (Markdown)
-- `data/keys.yaml` – the keys listed on `/keys/`
+- `data/keys.yaml` – the keys listed on `/keys/` (`tag`, `tone` and `note` drive the pill and note)
+- `hugo.toml` – site settings, nav menu and the home page's link panel
 - `layouts/` – HTML templates
-- `assets/css/` – stylesheet (minified and fingerprinted at build)
-- `static/` – copied as-is: GPG keys, `.well-known/` (WKD), `CNAME`
+- `assets/` – stylesheet and copy-button script (minified and fingerprinted at build)
+- `static/` – copied as-is: GPG keys, `.well-known/` (WKD), `CNAME`, self-hosted fonts (OFL)

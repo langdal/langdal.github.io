@@ -1,10 +1,29 @@
 baseURL = "https://langdal.dk/"
 locale = "en"
-title = "Langdal"
+title = "langdal.dk"
 disableKinds = ["taxonomy", "term", "section", "rss"]
 
 [params]
-description = "This is the landing page for langdal.dk."
+description = "Public keys and links for langdal.dk."
 
-[markup.goldmark.renderer]
-unsafe = false
+# Shown as the link panel on the home page.
+[[params.links]]
+title = "Public keys"
+desc = "GPG and SSH keys, with fingerprints"
+url = "/keys/"
+
+[[params.links]]
+title = "GitHub"
+desc = "github.com/langdal"
+url = "https://github.com/langdal"
+external = true
+
+[[menus.main]]
+name = "Home"
+pageRef = "/"
+weight = 1
+
+[[menus.main]]
+name = "Keys"
+pageRef = "/keys"
+weight = 2

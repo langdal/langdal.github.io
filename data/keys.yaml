@@ -1,4 +1,6 @@
 - name: Private
+  tag: Primary
+  tone: blue
   gpg:
     enabled: true
     idlong: AE6C6683DF113357
@@ -10,6 +12,8 @@
     pubkey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEW4gvVAEJfqoYkU1PxZcXXDO471IMselJmv3K0mqiU+ alx.dk
 
 - name: Work
+  tag: Work
+  tone: teal
   gpg:
     enabled: true
     idshort: 6573E13A
@@ -19,7 +23,13 @@
   ssh:
     enabled: true
     pubkey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJOOvIgnSY1bt2QKdprxyt825c/lZAPGY8QROde1rUZ1 langdal.dk
+
 - name: Archive
+  tag: Offline key
+  tone: purple
+  note: >-
+    Encrypt files for long-term archives. The private key stays offline
+    and is only brought out to restore an archive.
   gpg:
     enabled: true
     idshort: 5FDF88A8

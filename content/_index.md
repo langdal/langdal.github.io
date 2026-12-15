@@ -1,7 +1,5 @@
 ---
-title: Langdal
+title: Home
 ---
 
 # Welcome to Langdal
-
-[Keys](/keys/)
