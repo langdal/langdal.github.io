@@ -9,7 +9,7 @@
     link: /assets/gpg/langdal.asc
   ssh:
     enabled: true
-    pubkey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEW4gvVAEJfqoYkU1PxZcXXDO471IMselJmv3K0mqiU+ alx.dk
+    pubkey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEW4gvVAEJfqoYkU1PxZcXXDO471IMselJmv3K0mqiU+ langdal.dk
 
 - name: Work
   tag: Work
@@ -22,7 +22,7 @@
     link: /assets/gpg/alexandra.asc
   ssh:
     enabled: true
-    pubkey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJOOvIgnSY1bt2QKdprxyt825c/lZAPGY8QROde1rUZ1 langdal.dk
+    pubkey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJOOvIgnSY1bt2QKdprxyt825c/lZAPGY8QROde1rUZ1 alx.dk
 
 - name: Archive
   tag: Offline key
